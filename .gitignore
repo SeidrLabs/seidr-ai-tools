@@ -1,0 +1,17 @@
+# Local credentials and development artifacts
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.DS_Store
+Thumbs.db
+# Review output and user-created notes
+/review-*/
+/crazy8/review-*/
+/local-memory/
