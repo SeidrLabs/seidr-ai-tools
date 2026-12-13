@@ -1,0 +1,98 @@
+{
+  "_comment": "EXAMPLES ONLY. Model ids, endpoints, CLI flags and prices below were checked against the vendors' own docs, the CLIs' --help and openrouter.ai on 2026-11-22 and will go stale within weeks: check them before you run. Prices are USD per million tokens and are what the budget guard uses. Each seat can be answered three ways, tried in this order: (1) \"subscription\": your own logged-in CLI (codex = ChatGPT login, claude = Claude login, grok = Grok login), run with every tool removed; (2) \"direct\": the vendor's own API, when the environment variable named in key_env is set; (3) OpenRouter (model + prices at the seat's top level) when OPENROUTER_API_KEY is set. A route that is missing, not logged in, out of quota or failing falls through to the next one, and the report says which route answered and why the earlier ones did not. A Claude seat never goes to an Opus or Fable model through OpenRouter. Keep at least four DIFFERENT vendor families; that independence is the point. A seat marked \"free\": true must have prices of 0.",
+  "seats": [
+    {
+      "name": "seat-a",
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro",
+      "price_in_per_mtok": 0.9,
+      "price_out_per_mtok": 1.5,
+      "direct": {
+        "_comment": "https://api-docs.deepseek.com/ (peak-hour prices, the higher of DeepSeek's two rates)",
+        "base_url": "https://api.deepseek.com",
+        "key_env": "DEEPSEEK_API_KEY",
+        "model": "deepseek-v4-pro",
+        "price_in_per_mtok": 1.32,
+        "price_out_per_mtok": 3.96
+      }
+    },
+    {
+      "name": "seat-b",
+      "vendor": "google",
+      "model": "google/gemini-3.8-flash",
+      "price_in_per_mtok": 0.825,
+      "price_out_per_mtok": 4.125,
+      "direct": {
+        "_comment": "Gemini's OpenAI-compatible endpoint, https://aistudio.google.com/docs/openai (prices: the rate Google lists from 2027-01-01)",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "key_env": "GEMINI_API_KEY",
+        "model": "gemini-3.8-flash",
+        "price_in_per_mtok": 1.5,
+        "price_out_per_mtok": 7.5
+      }
+    },
+    {
+      "name": "seat-c",
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-sol",
+      "price_in_per_mtok": 2.0,
+      "price_out_per_mtok": 10.0,
+      "subscription": {
+        "_comment": "ChatGPT login through the codex CLI (`codex login`); model as the fleet gate uses it",
+        "cli": "codex",
+        "model": "gpt-6.2-sol"
+      },
+      "direct": {
+        "_comment": "https://developers.openai.com/api/docs/models/gpt-6.2-sol (a reasoning model: max_completion_tokens instead of max_tokens, default temperature)",
+        "base_url": "https://api.openai.com/v1",
+        "key_env": "OPENAI_API_KEY",
+        "model": "gpt-6.2-sol",
+        "price_in_per_mtok": 2.0,
+        "price_out_per_mtok": 10.0,
+        "token_param": "max_completion_tokens",
+        "omit_temperature": true
+      }
+    },
+    {
+      "name": "seat-d",
+      "vendor": "xai",
+      "model": "x-ai/grok-4.6",
+      "price_in_per_mtok": 2.0,
+      "price_out_per_mtok": 6.0,
+      "subscription": {
+        "_comment": "Grok login through the grok CLI (`grok login`); the CLI picks its default model",
+        "cli": "grok"
+      },
+      "direct": {
+        "_comment": "https://docs.x.ai/docs/models",
+        "base_url": "https://api.x.ai/v1",
+        "key_env": "XAI_API_KEY",
+        "model": "grok-4.6",
+        "price_in_per_mtok": 2.0,
+        "price_out_per_mtok": 6.0
+      }
+    },
+    {
+      "name": "seat-e",
+      "vendor": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_in_per_mtok": 2.0,
+      "price_out_per_mtok": 10.0,
+      "omit_temperature": true,
+      "subscription": {
+        "_comment": "Claude login through the claude CLI (`claude` then /login); Sonnet, never Opus",
+        "cli": "claude",
+        "model": "sonnet"
+      },
+      "direct": {
+        "_comment": "Anthropic's OpenAI-compatible endpoint, https://platform.claude.com/docs/en/api/openai-sdk (temperature below 1 is refused on Claude 5 models, so it is omitted); price as listed on openrouter.ai (INFERRED equal)",
+        "base_url": "https://api.anthropic.com/v1/",
+        "key_env": "ANTHROPIC_API_KEY",
+        "model": "claude-sonnet-5-5",
+        "price_in_per_mtok": 2.0,
+        "price_out_per_mtok": 10.0,
+        "omit_temperature": true
+      }
+    }
+  ]
+}
